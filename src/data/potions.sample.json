@@ -1,0 +1,220 @@
+{
+  "potions": [
+    {
+      "id": "chromaflare",
+      "name": "Chromaflare",
+      "rarity": "uncommon",
+      "weirdness": 35,
+      "tags": ["color","surface","shimmer"],
+      "selectors": [
+        { "by": { "tag": "colorable", "relation": "descendants", "of": "root" }, "pick": { "count": 3, "weightedBy": "random" } }
+      ],
+      "effects": [
+        { "op": "PICK_FROM", "attr": "color", "value": { "options": ["ultraviolet","peacock-green","molten-gold","candy-apple-red","electric-blue"] } },
+        { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "iridescent" }
+      ],
+      "propagation": [
+        { "matchAttr": "color", "to": "children", "factor": 0.15, "decay": 0.5, "maxDepth": 2 }
+      ],
+      "duration": { "type": "permanent" },
+      "narration": { "during": "{target} shimmers and shifts through hues.", "after": "{target} settles into {newColor} with a subtle sheen." }
+    },
+    {
+      "id": "giants_draught",
+      "name": "Giant’s Draught",
+      "rarity": "rare",
+      "weirdness": 30,
+      "tags": ["growth","proportion","fitness"],
+      "selectors": [
+        { "by": { "typeId": "Body", "of": "root" }, "pick": { "count": 1 } }
+      ],
+      "effects": [
+        { "op": "RANDOM_IN_RANGE", "attr": "height", "value": { "min": 0.1, "max": 0.3 } }, 
+        { "op": "ADD", "attr": "fitness", "value": 0.1, "clamp": { "min": 0, "max": 1 } }
+      ],
+      "propagation": [
+        { "matchAttr": "height", "to": "descendants", "factor": 1.0, "decay": 0.0, "maxDepth": 99 }
+      ],
+      "duration": { "type": "permanent" },
+      "narration": { "during": "{target} stretches taller.", "after": "{target} now looms a little larger." }
+    },
+    {
+      "id": "cats_gaze",
+      "name": "Cat’s Gaze",
+      "rarity": "uncommon",
+      "weirdness": 45,
+      "tags": ["animal","eyes"],
+      "selectors": [
+        { "by": { "typeId": "Eyes", "relation": "descendants", "of": "root" }, "pick": { "count": 1 } }
+      ],
+      "effects": [
+        { "op": "SET", "attr": "shape", "value": "slitted" },
+        { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "catlike" },
+        { "op": "TOGGLE", "attr": "glow" }
+      ],
+      "duration": { "type": "rounds", "rounds": 3, "reversible": true, "stacking": "refresh" },
+      "narration": { "during": "Her pupils narrow to catlike slits.", "after": "A faint light lingers in her gaze." }
+    },
+    {
+  "id": "silver_tongue",
+  "name": "Silver Tongue",
+  "rarity": "uncommon",
+  "weirdness": 40,
+  "tags": ["mouth","metallic","glow"],
+  "selectors": [
+    { "by": { "typeId": "Lips", "relation": "descendants", "of": "root" }, "pick": { "count": 1 } }
+  ],
+  "effects": [
+    { "op": "SET", "attr": "color", "value": "silver" },
+    { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "metallic" },
+    { "op": "RANDOM_IN_RANGE", "attr": "fullness", "value": { "min": 0.05, "max": 0.15 } }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": { "during": "Her lips gloss over with a silvery sheen.", "after": "A subtle metallic glint lingers." }
+},
+{
+  "id": "serpents_smile",
+  "name": "Serpent’s Smile",
+  "rarity": "uncommon",
+  "weirdness": 55,
+  "tags": ["teeth","animal"],
+  "selectors": [
+    { "by": { "typeId": "Teeth", "relation": "descendants", "of": "root" }, "pick": { "count": 1 } }
+  ],
+  "effects": [
+    { "op": "SET", "attr": "shape", "value": "fangs" },
+    { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "sharp" },
+    { "op": "SET", "attr": "color", "value": "pearl" }
+  ],
+  "duration": { "type": "rounds", "rounds": 4, "reversible": true, "stacking": "refresh" },
+  "narration": { "during": "Her smile narrows; slender fangs peek through.", "after": "Her teeth keep a pearly sheen." }
+},
+{
+  "id": "auric_echo",
+  "name": "Auric Echo",
+  "rarity": "rare",
+  "weirdness": 60,
+  "tags": ["ears","shape"],
+  "selectors": [
+    { "by": { "typeId": "Ears", "relation": "descendants", "of": "root" }, "pick": { "count": 1 } }
+  ],
+  "effects": [
+    { "op": "SET", "attr": "shape", "value": "pointed" },
+    { "op": "RANDOM_IN_RANGE", "attr": "size", "value": { "min": 0.1, "max": 0.2 } },
+    { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "sleek" }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": { "during": "Her ears lengthen and refine into a pointed sweep.", "after": "A sleek silhouette frames her head." }
+},
+{
+  "id": "atlas_draught",
+  "name": "Atlas Draught",
+  "rarity": "uncommon",
+  "weirdness": 35,
+  "tags": ["upperbody","fitness","growth"],
+  "selectors": [
+    { "by": { "typeId": ["Arms","Chest","Back"], "relation": "descendants", "of": "root" }, "pick": { "count": "ALL" } }
+  ],
+  "effects": [
+    { "op": "RANDOM_IN_RANGE", "attr": "fitness", "value": { "min": 0.1, "max": 0.2 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "size",    "value": { "min": 0.08, "max": 0.18 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "width",   "value": { "min": 0.06, "max": 0.14 } },
+    { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "powerful" }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": { "during": "Her shoulders square and strength floods her frame.", "after": "Her upper body carries a powerful set." }
+},
+{
+  "id": "silk_step",
+  "name": "Silk Step",
+  "rarity": "uncommon",
+  "weirdness": 40,
+  "tags": ["lowerbody","agility"],
+  "selectors": [
+    { "by": { "typeId": ["Legs","Hips","Feet"], "relation": "descendants", "of": "root" }, "pick": { "count": "ALL" } }
+  ],
+  "effects": [
+    { "op": "RANDOM_IN_RANGE", "attr": "length", "value": { "min": 0.08, "max": 0.16 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "fitness","value": { "min": 0.08, "max": 0.16 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "width",  "value": { "min": 0.04, "max": 0.12 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "size",   "value": { "min": -0.06, "max": 0.06 } },
+    { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "lightfooted" }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": { "during": "Her stride lengthens and steadies, steps turning whisper-soft.", "after": "Her lower body moves with lightfooted grace." }
+},
+{
+  "id": "marble_core",
+  "name": "Marble Core",
+  "rarity": "rare",
+  "weirdness": 45,
+  "tags": ["stomach","tone"],
+  "selectors": [
+    { "by": { "typeId": "Stomach", "relation": "descendants", "of": "root" }, "pick": { "count": 1 } }
+  ],
+  "effects": [
+    { "op": "RANDOM_IN_RANGE", "attr": "tone", "value": { "min": 0.15, "max": 0.3 } },
+    { "op": "APPEND_DESCRIPTOR", "attr": "descriptors", "value": "firm" }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": { "during": "Her core tightens as if set in stone.", "after": "A firm, defined stomach remains." }
+},
+{
+  "id": "wild_growth",
+  "name": "Wild Growth",
+  "rarity": "uncommon",
+  "weirdness": 35,
+  "tags": ["growth","random","size"],
+  "selectors": [
+    {
+      "by": { "relation": "descendants", "of": "root" },
+      "filter": { "tagsAny": ["visible","limb"] },
+      "pick": { "count": 1, "weightedBy": "random" }
+    }
+  ],
+  "effects": [
+    { "op": "RANDOM_IN_RANGE", "attr": "length",   "value": { "min": 0.10, "max": 0.22 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "size",     "value": { "min": 0.10, "max": 0.22 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "width",    "value": { "min": 0.10, "max": 0.22 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "fullness", "value": { "min": 0.10, "max": 0.22 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "tone",     "value": { "min": 0.10, "max": 0.22 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "fitness",  "value": { "min": 0.10, "max": 0.22 }, "clamp": { "min": 0, "max": 1 } }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": {
+    "during": "{target} swell and stretch.",
+    "after": "{target} look a size larger."
+  }
+},
+{
+  "id": "diminishing_draught",
+  "name": "Diminishing Draught",
+  "rarity": "uncommon",
+  "weirdness": 35,
+  "tags": ["shrink","random","size"],
+  "selectors": [
+    {
+      "by": { "relation": "descendants", "of": "root" },
+      "filter": { "tagsAny": ["visible","limb"] },
+      "pick": { "count": 1, "weightedBy": "random" }
+    }
+  ],
+  "effects": [
+    { "op": "RANDOM_IN_RANGE", "attr": "length",   "value": { "min": -0.22, "max": -0.10 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "size",     "value": { "min": -0.22, "max": -0.10 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "width",    "value": { "min": -0.22, "max": -0.10 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "fullness", "value": { "min": -0.22, "max": -0.10 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "tone",     "value": { "min": -0.22, "max": -0.10 }, "clamp": { "min": 0, "max": 1 } },
+    { "op": "RANDOM_IN_RANGE", "attr": "fitness",  "value": { "min": -0.22, "max": -0.10 }, "clamp": { "min": 0, "max": 1 } }
+  ],
+  "duration": { "type": "permanent" },
+  "narration": {
+    "during": "{target} draw inward, cinching smaller.",
+    "after": "{target} look diminished."
+  }
+}
+
+
+
+  ]
+}

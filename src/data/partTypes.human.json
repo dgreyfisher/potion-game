@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "partTypes": [
+    {
+      "id": "Body",
+      "displayName": "Body",
+      "tags": ["core"],
+      "attributes": {
+        "height": {
+          "type": "number",
+          "default": 0.5,
+          "range": { "min": 0.0, "max": 1.0 },
+          "distribution": "normal",
+          "omitIfDefault": false,
+          "salience": { "weight": 1.0 },
+          "render": {
+            "wordMap": [
+  { "until": 0.1, "word": "pixie sized" },
+  { "until": 0.2, "word": "tiny" },
+  { "until": 0.3, "word": "very short" },
+  { "until": 0.4, "word": "short" },
+  { "until": 0.5, "word": "average height" },
+  { "until": 0.6, "word": "tall" },
+  { "until": 0.7, "word": "very tall" },
+  { "until": 0.8, "word": "towering" },
+  { "until": 0.9, "word": "gigantic" },
+  { "until": 1.0, "word": "colossal" }
+]
+          }
+        },
+        "fitness": {
+          "type": "number",
+          "default": 0.5,
+          "range": { "min": 0.0, "max": 1.0 },
+          "distribution": "normal",
+          "omitIfDefault": true,
+          "salience": { "weight": 0.8 },
+          "render": {
+            "wordMap": [
+  { "until": 0.1, "word": "frail" },
+  { "until": 0.2, "word": "weak" },
+  { "until": 0.3, "word": "soft" },
+  { "until": 0.4, "word": "slight" },
+  { "until": 0.5, "word": "average build" },
+  { "until": 0.6, "word": "fit" },
+  { "until": 0.7, "word": "athletic" },
+  { "until": 0.8, "word": "heavily muscular" },
+  { "until": 0.9, "word": "hulking" },
+  { "until": 1.0, "word": "inhumanly muscular" }
+]
+
+          }
+        }
+      },
+      "templates": {
+        "short": ["{heightWord}{fitnessWord?}"],
+        "long": ["{name} is {heightWord}{fitnessWord?}."]
+      },
+      "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": false }
+    },
+    {
+      "id": "Head",
+      "displayName": "Head",
+      "tags": ["region"],
+      "attributes": {},
+      "templates": {
+        "short": ["{hairFragment?}{eyesFragment?}"],
+        "long": ["{hairFragment?}{eyesFragment?}"]
+      },
+      "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+    },
+    {
+      "id": "Hair",
+      "displayName": "Hair",
+      "tags": ["visible", "colorable", "keratin"],
+      "attributes": {
+        "length": {
+          "type": "number",
+          "default": 0.5,
+          "range": { "min": 0.0, "max": 1.0 },
+          "distribution": "normal",
+          "omitIfDefault": true,
+          "salience": { "weight": 0.7 },
+          "render": {
+            "wordMap": [
+  { "until": 0.1, "word": "bald" },
+  { "until": 0.2, "word": "buzzed" },
+  { "until": 0.3, "word": "short" },
+  { "until": 0.4, "word": "chin-length" },
+  { "until": 0.5, "word": "shoulder-length" },
+  { "until": 0.6, "word": "long" },
+  { "until": 0.7, "word": "very long" },
+  { "until": 0.8, "word": "waist-length" },
+  { "until": 0.9, "word": "knee-length" },
+  { "until": 1.0, "word": "floor-length" }
+]
+
+          }
+        },
+        "color": {
+          "type": "string",
+          "default": "brown",
+          "distribution": "categorical",
+          "omitIfDefault": true
+        },
+        "descriptors": {
+          "type": "string[]",
+          "default": [],
+          "omitIfDefault": true
+        }
+      },
+      "templates": {
+        "short": ["{hairDesc?}{hairLengthWord} {color} hair"],
+        "long": ["{hairDesc?}{hairLengthWord} {color} hair"]
+      },
+      "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+    },
+    {
+      "id": "Eyes",
+      "displayName": "Eyes",
+      "tags": ["visible", "colorable", "countable"],
+      "attributes": {
+        "color": {
+          "type": "string",
+          "default": "brown",
+          "distribution": "categorical",
+          "omitIfDefault": true,
+          "salience": { "weight": 0.9 }
+        },
+        "shape": {
+          "type": "enum",
+          "enum": ["round", "almond", "slitted"],
+          "default": "round",
+          "omitIfDefault": true,
+          "salience": { "weight": 0.9 }
+        },
+        "descriptors": {
+          "type": "string[]",
+          "default": [],
+          "omitIfDefault": true
+        },
+        "glow": {
+          "type": "boolean",
+          "default": false,
+          "omitIfDefault": true,
+          "salience": { "weight": 1.0 }
+        },
+        "amount": {
+          "type": "number",
+          "default": 2,
+          "omitIfDefault": true
+        }
+      },
+      "templates": {
+        "short": ["{eyesDesc?}{color} {shapeWord?}eyes{glowWord?}"],
+        "long": ["{eyesDesc?}{color} {shapeWord?}eyes{glowWord?}"]
+      },
+      "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+    },
+    {
+  "id": "Nose",
+  "displayName": "Nose",
+  "tags": ["visible"],
+  "attributes": {
+    "shape": {
+      "type": "enum",
+      "enum": ["straight","button","upturned","aquiline","hooked"],
+      "default": "straight",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.6 }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{descs?}{shape} nose"], "long": ["{descs?}{shape} nose"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Mouth",
+  "displayName": "Mouth",
+  "tags": ["region"],
+  "attributes": {},
+  "templates": { "short": [""], "long": [""] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Lips",
+  "displayName": "Lips",
+  "tags": ["visible","colorable"],
+  "attributes": {
+    "fullness": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.6 },
+      "render": {
+     "wordMap": [
+  { "until": 0.1, "word": "razor-thin" },
+  { "until": 0.2, "word": "very thin" },
+  { "until": 0.3, "word": "thin" },
+  { "until": 0.4, "word": "small" },
+  { "until": 0.5, "word": "average" },
+  { "until": 0.6, "word": "full" },
+  { "until": 0.7, "word": "plush" },
+  { "until": 0.8, "word": "puffy" },
+  { "until": 0.9, "word": "huge" },
+  { "until": 1.0, "word": "cartoonish" }
+]
+
+      }
+    },
+    "color": { "type": "string", "default": "natural-pink", "omitIfDefault": true },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{lipDesc?}{fullnessWord?}{colorWord?}lips"], "long": ["{lipDesc?}{fullnessWord?}{colorWord?}lips"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Teeth",
+  "displayName": "Teeth",
+  "tags": ["visible","countable"],
+  "attributes": {
+    "shape": {
+      "type": "enum",
+      "enum": ["straight","slightly-crooked","gap-toothed","fangs"],
+      "default": "straight",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.8 }
+    },
+    "color": { "type": "string", "default": "white", "omitIfDefault": true },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{teethDesc?}{shapeWord?}{colorWord?}teeth"], "long": ["{teethDesc?}{shapeWord?}{colorWord?}teeth"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Ears",
+  "displayName": "Ears",
+  "tags": ["visible","countable"],
+  "attributes": {
+    "size": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.5 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "minuscule" },
+  { "until": 0.2, "word": "tiny" },
+  { "until": 0.3, "word": "small" },
+  { "until": 0.4, "word": "below average" },
+  { "until": 0.5, "word": "average-sized" },
+  { "until": 0.6, "word": "large" },
+  { "until": 0.7, "word": "very large" },
+  { "until": 0.8, "word": "elongated" },
+  { "until": 0.9, "word": "huge" },
+  { "until": 1.0, "word": "colossal" }
+]
+
+      }
+    },
+    "shape": {
+      "type": "enum",
+      "enum": ["round","pointed","long"],
+      "default": "round",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.7 }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{earDesc?}{sizeWord?}{shapeWord?}ears"], "long": ["{earDesc?}{sizeWord?}{shapeWord?}ears"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "UpperBody",
+  "displayName": "Upper Body",
+  "tags": ["region"],
+  "attributes": {},
+  "templates": { "short": [""], "long": [""] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Arms",
+  "displayName": "Arms",
+  "tags": ["visible","countable","limb"],
+  "attributes": {
+    "length": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.6 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "stubby" },
+  { "until": 0.2, "word": "very short" },
+  { "until": 0.3, "word": "short" },
+  { "until": 0.4, "word": "slightly short" },
+  { "until": 0.5, "word": "average-length" },
+  { "until": 0.6, "word": "long" },
+  { "until": 0.7, "word": "very long" },
+  { "until": 0.8, "word": "ape-like" },
+  { "until": 0.9, "word": "dragging" },
+  { "until": 1.0, "word": "absurdly long" }
+]
+
+      }
+    },
+    "fitness": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.7 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "skeletal" },
+  { "until": 0.2, "word": "very slender" },
+  { "until": 0.3, "word": "slender" },
+  { "until": 0.4, "word": "lean" },
+  { "until": 0.5, "word": "toned" },
+  { "until": 0.6, "word": "firm" },
+  { "until": 0.7, "word": "muscular" },
+  { "until": 0.8, "word": "very muscular" },
+  { "until": 0.9, "word": "corded" },
+  { "until": 1.0, "word": "colossal" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{armDesc?}{lengthWord?}{fitnessWord?}arms"], "long": ["{armDesc?}{lengthWord?}{fitnessWord?}arms"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Hands",
+  "displayName": "Hands",
+  "tags": ["visible","countable"],
+  "attributes": {
+    "size": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.5 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "miniature" },
+  { "until": 0.2, "word": "tiny" },
+  { "until": 0.3, "word": "small" },
+  { "until": 0.4, "word": "below average" },
+  { "until": 0.5, "word": "average-sized" },
+  { "until": 0.6, "word": "large" },
+  { "until": 0.7, "word": "very large" },
+  { "until": 0.8, "word": "paddle-like" },
+  { "until": 0.9, "word": "enormous" },
+  { "until": 1.0, "word": "colossal" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{handDesc?}{sizeWord?}hands"], "long": ["{handDesc?}{sizeWord?}hands"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Chest",
+  "displayName": "Chest",
+  "tags": ["visible"],
+  "attributes": {
+    "size": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.7 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "pinched chest" },
+  { "until": 0.2, "word": "very narrow chest" },
+  { "until": 0.3, "word": "narrow chest" },
+  { "until": 0.4, "word": "slim chest" },
+  { "until": 0.5, "word": "average chest" },
+  { "until": 0.6, "word": "broad chest" },
+  { "until": 0.7, "word": "very broad chest" },
+  { "until": 0.8, "word": "barrel chest" },
+  { "until": 0.9, "word": "massive chest" },
+  { "until": 1.0, "word": "monumental chest" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{chestDesc?}{sizeWord}"], "long": ["{chestDesc?}{sizeWord}"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Stomach",
+  "displayName": "Stomach",
+  "tags": ["visible"],
+  "attributes": {
+    "tone": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.6 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "sagging stomach" },
+  { "until": 0.2, "word": "very soft stomach" },
+  { "until": 0.3, "word": "soft stomach" },
+  { "until": 0.4, "word": "gentle stomach" },
+  { "until": 0.5, "word": "flat stomach" },
+  { "until": 0.6, "word": "firm stomach" },
+  { "until": 0.7, "word": "defined stomach" },
+  { "until": 0.8, "word": "cut stomach" },
+  { "until": 0.9, "word": "chiseled stomach" },
+  { "until": 1.0, "word": "stone-hewn stomach" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{stomachDesc?}{toneWord}"], "long": ["{stomachDesc?}{toneWord}"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Back",
+  "displayName": "Back",
+  "tags": ["visible"],
+  "attributes": {
+    "width": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.5 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "pinched back" },
+  { "until": 0.2, "word": "very narrow back" },
+  { "until": 0.3, "word": "narrow back" },
+  { "until": 0.4, "word": "slim back" },
+  { "until": 0.5, "word": "average back" },
+  { "until": 0.6, "word": "broad back" },
+  { "until": 0.7, "word": "very broad back" },
+  { "until": 0.8, "word": "massive back" },
+  { "until": 0.9, "word": "titanic back" },
+  { "until": 1.0, "word": "monumental back" }
+]
+
+      }
+    },
+    "posture": {
+      "type": "enum",
+      "enum": ["straight","stooped","arched"],
+      "default": "straight",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.6 }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{backDesc?}{widthWord?}{postureWord?}"], "long": ["{backDesc?}{widthWord?}{postureWord?}"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "LowerBody",
+  "displayName": "Lower Body",
+  "tags": ["region"],
+  "attributes": {},
+  "templates": { "short": [""], "long": [""] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Hips",
+  "displayName": "Hips",
+  "tags": ["visible"],
+  "attributes": {
+    "width": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.7 },
+      "render": {
+       "wordMap": [
+  { "until": 0.1, "word": "pinched hips" },
+  { "until": 0.2, "word": "very narrow hips" },
+  { "until": 0.3, "word": "narrow hips" },
+  { "until": 0.4, "word": "slim hips" },
+  { "until": 0.5, "word": "average hips" },
+  { "until": 0.6, "word": "wide hips" },
+  { "until": 0.7, "word": "very wide hips" },
+  { "until": 0.8, "word": "exaggerated hips" },
+  { "until": 0.9, "word": "massive hips" },
+  { "until": 1.0, "word": "impossible hips" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{hipDesc?}{widthWord}"], "long": ["{hipDesc?}{widthWord}"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Butt",
+  "displayName": "Butt",
+  "tags": ["visible"],
+  "attributes": {
+    "fullness": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.7 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "flat butt" },
+  { "until": 0.2, "word": "very slight butt" },
+  { "until": 0.3, "word": "slight butt" },
+  { "until": 0.4, "word": "modest butt" },
+  { "until": 0.5, "word": "round butt" },
+  { "until": 0.6, "word": "full butt" },
+  { "until": 0.7, "word": "very full butt" },
+  { "until": 0.8, "word": "oversized butt" },
+  { "until": 0.9, "word": "massive butt" },
+  { "until": 1.0, "word": "colossal butt" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{buttDesc?}{fullnessWord}"], "long": ["{buttDesc?}{fullnessWord}"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Legs",
+  "displayName": "Legs",
+  "tags": ["visible","countable","limb"],
+  "attributes": {
+    "length": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.6 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "stumpy" },
+  { "until": 0.2, "word": "very short" },
+  { "until": 0.3, "word": "short" },
+  { "until": 0.4, "word": "slightly short" },
+  { "until": 0.5, "word": "average-length" },
+  { "until": 0.6, "word": "long" },
+  { "until": 0.7, "word": "very long" },
+  { "until": 0.8, "word": "stilt-like" },
+  { "until": 0.9, "word": "towering" },
+  { "until": 1.0, "word": "pillar-like" }
+]
+
+      }
+    },
+    "fitness": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.7 },
+      "render": {
+        "wordMap": [
+  { "until": 0.1, "word": "stick-thin" },
+  { "until": 0.2, "word": "very slim" },
+  { "until": 0.3, "word": "slim" },
+  { "until": 0.4, "word": "lean" },
+  { "until": 0.5, "word": "toned" },
+  { "until": 0.6, "word": "athletic" },
+  { "until": 0.7, "word": "muscular" },
+  { "until": 0.8, "word": "very muscular" },
+  { "until": 0.9, "word": "trunk-like" },
+  { "until": 1.0, "word": "colossal" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{legDesc?}{lengthWord?}{fitnessWord?}legs"], "long": ["{legDesc?}{lengthWord?}{fitnessWord?}legs"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+},
+{
+  "id": "Feet",
+  "displayName": "Feet",
+  "tags": ["visible","countable"],
+  "attributes": {
+    "size": {
+      "type": "number",
+      "default": 0.5,
+      "range": { "min": 0, "max": 1 },
+      "distribution": "normal",
+      "omitIfDefault": true,
+      "salience": { "weight": 0.5 },
+      "render": {
+       "wordMap": [
+  { "until": 0.1, "word": "tiny feet" },
+  { "until": 0.2, "word": "very small feet" },
+  { "until": 0.3, "word": "small feet" },
+  { "until": 0.4, "word": "below-average feet" },
+  { "until": 0.5, "word": "average feet" },
+  { "until": 0.6, "word": "large feet" },
+  { "until": 0.7, "word": "very large feet" },
+  { "until": 0.8, "word": "flipper-like feet" },
+  { "until": 0.9, "word": "enormous feet" },
+  { "until": 1.0, "word": "colossal feet" }
+]
+
+      }
+    },
+    "descriptors": { "type": "string[]", "default": [], "omitIfDefault": true }
+  },
+  "templates": { "short": ["{footDesc?}{sizeWord}"], "long": ["{footDesc?}{sizeWord}"] },
+  "omission": { "omitIfNormalAmount": true, "omitIfNoSalientAttrs": true }
+}
+
+  ]
+}

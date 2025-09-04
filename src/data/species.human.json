@@ -1,0 +1,83 @@
+{
+  "id": "Human",
+  "name": "Human",
+  "normalCounts": {
+    "Eyes": 2,
+    "Ears": 2,
+    "Arms": 2,
+    "Hands": 2,
+    "Legs": 2,
+    "Feet": 2,
+    "Hair": 1,
+    "Head": 1,
+    "Body": 1,
+    "Nose": 1,
+    "Mouth": 1,
+    "Lips": 1,
+    "Teeth": 1,
+    "UpperBody": 1,
+    "Chest": 1,
+    "Stomach": 1,
+    "Back": 1,
+    "LowerBody": 1,
+    "Hips": 1,
+    "Butt": 1
+
+  },
+  "distributions": {
+    "height": { "mean": 0.5, "sd": 0.15 },
+    "fitness": { "mean": 0.5, "sd": 0.15 },
+    "hairColor": { "options": ["black","brown","blonde","red"], "weights": [0.18,0.55,0.22,0.05] },
+    "eyeColor": { "options": ["brown","blue","green","hazel","gray"], "weights": [0.55,0.2,0.12,0.1,0.03] }
+  },
+  "bodySchema": {
+  "typeId": "Body",
+  "name": "Body",
+  "children": [
+    {
+      "typeId": "Head",
+      "name": "Head",
+      "children": [
+        { "typeId": "Hair",  "name": "Hair"  },
+        { "typeId": "Eyes",  "name": "Eyes"  },
+        { "typeId": "Nose",  "name": "Nose"  },
+        { "typeId": "Mouth", "name": "Mouth",
+          "children": [
+            { "typeId": "Lips",  "name": "Lips"  },
+            { "typeId": "Teeth", "name": "Teeth" }
+          ]
+        },
+        { "typeId": "Ears",  "name": "Ears"  }
+      ]
+    },
+    {
+      "typeId": "UpperBody",
+      "name": "Upper Body",
+      "children": [
+        { "typeId": "Arms",   "name": "Arms",
+          "children": [
+            { "typeId": "Hands", "name": "Hands" }
+          ]
+        },
+        { "typeId": "Chest",  "name": "Chest"  },
+        { "typeId": "Stomach","name": "Stomach"},
+        { "typeId": "Back",   "name": "Back"   }
+      ]
+    },
+    {
+      "typeId": "LowerBody",
+      "name": "Lower Body",
+      "children": [
+        { "typeId": "Hips",   "name": "Hips"   },
+        { "typeId": "Butt",   "name": "Butt"   },
+        { "typeId": "Legs",   "name": "Legs",
+          "children": [
+            { "typeId": "Feet", "name": "Feet" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+}
